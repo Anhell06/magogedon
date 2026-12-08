@@ -1,0 +1,91 @@
+Magogedon — Proprietary License (All Rights Reserved)
+
+Copyright (c) 2026 Anhell06. All rights reserved.
+
+This repository and everything in it — including, without limitation, the
+compiled game build, program code, WebAssembly and JavaScript files, data
+files, artwork, images, card designs, texts, names, rules and any other
+content (together, the "Work") — is the exclusive property of the copyright
+holder and is protected by copyright and other intellectual property laws.
+
+The Work is NOT open source. No license or right of any kind is granted,
+whether expressly, by implication, by estoppel or otherwise, except the
+following single, revocable, non-transferable permission:
+
+  You may open and play the Work in a web browser at the official address
+  published by the copyright holder, for your own private, non-commercial,
+  personal evaluation only.
+
+Without the prior written permission of the copyright holder you may NOT,
+in whole or in part, for any purpose, commercial or non-commercial:
+
+  1. copy, download for redistribution, mirror, re-host, embed or frame
+     the Work;
+  2. distribute, publish, sell, rent, lease, sublicense or otherwise make
+     the Work available to any third party;
+  3. modify, adapt, translate or create derivative works based on the Work,
+     including games, clones, mods or other products using its mechanics,
+     code, art, texts or design;
+  4. decompile, disassemble, reverse engineer or otherwise attempt to
+     extract source code, assets or data from the Work, except to the
+     extent such restriction is expressly prohibited by applicable law;
+  5. use the Work or any part of it in any commercial product, service,
+     advertisement, stream monetization, or for any revenue-generating
+     purpose;
+  6. use the Work, in whole or in part, to train, fine-tune or evaluate
+     machine learning or artificial intelligence models, or include it in
+     any dataset;
+  7. remove, alter or obscure any copyright notice or this license.
+
+Forking or viewing this repository through the features of the hosting
+platform does not grant any of the rights listed above. Any copy created
+that way remains subject to this license and may not be used, modified or
+distributed.
+
+The permission above terminates automatically and immediately if you breach
+any of these terms, and may be revoked by the copyright holder at any time.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THE WORK OR
+ITS USE.
+
+For any permission requests, contact the copyright holder through GitHub:
+https://github.com/Anhell06
+
+----------------------------------------------------------------------------
+
+Магогедон — проприетарная лицензия (все права защищены)
+
+© 2026 Anhell06. Все права защищены.
+
+Этот репозиторий и всё его содержимое — собранная игра, программный код,
+файлы WebAssembly и JavaScript, данные, графика, изображения, дизайн карт,
+тексты, названия, правила и любые другие материалы («Произведение») —
+является исключительной собственностью правообладателя и охраняется
+авторским правом.
+
+Произведение НЕ является открытым ПО. Никакие права не передаются, кроме
+одного отзывного и непередаваемого разрешения: открывать и играть в
+Произведение в браузере по официальному адресу, опубликованному
+правообладателем, исключительно для личного некоммерческого ознакомления.
+
+Без предварительного письменного разрешения правообладателя ЗАПРЕЩЕНО,
+полностью или частично, в любых целях, коммерческих и некоммерческих:
+копировать, зеркалировать, размещать на других ресурсах, встраивать;
+распространять, публиковать, продавать, сдавать в аренду, сублицензировать;
+изменять, переводить, создавать производные работы (в том числе клоны,
+моды и игры на основе механик, кода, графики, текстов или дизайна);
+декомпилировать, дизассемблировать и извлекать код, ресурсы или данные
+(кроме случаев, когда такой запрет прямо недопустим по закону);
+использовать в коммерческих продуктах, услугах, рекламе и любой
+деятельности, приносящей доход; использовать для обучения или оценки
+моделей машинного обучения и ИИ и включать в наборы данных; удалять или
+изменять уведомления об авторском праве и эту лицензию.
+
+Форк или просмотр репозитория средствами хостинга не даёт перечисленных
+прав. Разрешение прекращается автоматически при нарушении условий и может
+быть отозвано правообладателем в любой момент. Произведение
+предоставляется «как есть», без каких-либо гарантий.
+
+В случае расхождений преимущественную силу имеет английский текст.
