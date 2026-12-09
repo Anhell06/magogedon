@@ -58,6 +58,8 @@
         document.getElementById("fill").style.width = Math.round(p * 100) + "%";
       }).then(function (instance) {
         window.unityInstance = instance;
+        // silence while the tab is hidden (GameAudio.OnVisibility)
+        document.addEventListener("visibilitychange", function () { instance.SendMessage("MagoAudio", "OnVisibility", document.hidden ? "0" : "1"); });
         var l = document.getElementById("loader");
         l.style.transition = "opacity .4s"; l.style.opacity = 0;
         setTimeout(function () { l.remove(); }, 450);
