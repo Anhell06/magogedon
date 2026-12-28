@@ -16,6 +16,7 @@
       #logo { width: 112px; height: 127px; margin: 0 0 26px; filter: drop-shadow(0 0 22px rgba(255,200,61,.35)); }
       #bar { width: 200px; height: 8px; border-radius: 4px; background: #2C333C; overflow: hidden; }
       #fill { width: 0%; height: 100%; background: linear-gradient(90deg, #F28C28, #FFC83D); transition: width .2s; }
+      #info { margin-top: 12px; min-height: 18px; font-size: 14px; color: #C9C3B6; font-variant-numeric: tabular-nums; }
       #err { margin-top: 16px; font-size: 13px; color: #E0483E; max-width: 80%; text-align: center; }
     </style>
   </head>
@@ -35,7 +36,7 @@
         <path d="M60 8 L108 24 V66 C108 98 86 118 60 128 C34 118 12 98 12 66 V24 Z" fill="none" stroke="#2B2320" stroke-width="9"/>
         <path d="M60 8 L108 24 V66 C108 98 86 118 60 128 C34 118 12 98 12 66 V24 Z" fill="none" stroke="url(#gold)" stroke-width="5"/>
         <path d="M60 40 L67 58 L86 59 L71 71 L76 90 L60 79 L44 90 L49 71 L34 59 L53 58 Z" fill="url(#gold)" stroke="#2B2320" stroke-width="3" stroke-linejoin="round"/>
-      </svg><div id="bar"><div id="fill"></div></div><div id="err"></div></div>
+      </svg><div id="bar"><div id="fill"></div></div><div id="info"></div><div id="err"></div></div>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
@@ -45,8 +46,27 @@
     <script>
       var canvas = document.querySelector("#unity-canvas");
       document.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+      var buildSizes = { "4a62d714c2b2341934587d892f5e8f98.data": 22879151 };   // file name -> bytes, filled in by BuildScript.WriteSizes
+      var downloads = {};    // Unity writes the bytes received here
+      var ru = /^(ru|be|uk|kk)/i.test(navigator.language || "ru"), t0 = Date.now(), shown = 0;
+      function showProgress(p) {
+        var total = 0, got = 0;
+        for (var f in buildSizes) {
+          total += buildSizes[f];
+          for (var u in downloads) if (u.indexOf(f) >= 0) got += downloads[u].finished ? buildSizes[f] : Math.min(downloads[u].loaded, buildSizes[f]);
+        }
+        var loaded = total ? got >= total : p >= 0.9;
+        var part = total ? 0.95 * got / total + (loaded ? Math.max(0, p - 0.9) * 0.5 : 0) : p;
+        shown = Math.max(shown, Math.min(1, part));
+        document.getElementById("fill").style.width = Math.round(shown * 100) + "%";
+        if (Date.now() - t0 < 600) return;   // from the cache it is over before anyone reads it
+        var mb = function (b) { return Math.round(b / 1e6); };
+        document.getElementById("info").textContent = loaded ? (ru ? "\u0417\u0430\u043f\u0443\u0441\u043a\u2026" : "Starting\u2026")
+          : Math.round(shown * 100) + "%" + (total ? " \u00b7 " + mb(got) + (ru ? " \u0438\u0437 " : " of ") + mb(total) + (ru ? " \u041c\u0411" : " MB") : "");
+      }
       createUnityInstance(canvas, {
-        dataUrl: "Build/633d1c13d9df77c3f6851abeee865e62.data",
+        downloadProgress: downloads,
+        dataUrl: "Build/4a62d714c2b2341934587d892f5e8f98.data",
         frameworkUrl: "Build/4319899fba98eef8fc79eb1ac5cb051a.framework.js",
         codeUrl: "Build/30c0b654f4196ccc31636097d31e24c1.wasm",
         streamingAssetsUrl: "StreamingAssets",
@@ -54,9 +74,7 @@
         productName: "Magogedon",
         productVersion: "1.0",
         devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2.5)
-      }, function (p) {
-        document.getElementById("fill").style.width = Math.round(p * 100) + "%";
-      }).then(function (instance) {
+      }, showProgress).then(function (instance) {
         window.unityInstance = instance;
         // silence while the tab is hidden (GameAudio.OnVisibility)
         document.addEventListener("visibilitychange", function () { instance.SendMessage("MagoAudio", "OnVisibility", document.hidden ? "0" : "1"); });
